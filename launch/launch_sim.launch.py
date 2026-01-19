@@ -43,11 +43,11 @@ def generate_launch_description():
         output='screen'
     )
 
-    # Bridge for cmd_vel
+    # Bridge for cmd_vel (ROS to Gazebo only)
     bridge_cmd_vel = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
-        arguments=['/cmd_vel@geometry_msgs/msg/Twist@gz.msgs.Twist'],
+        arguments=['/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist'],
         output='screen'
     )
 
@@ -75,6 +75,17 @@ def generate_launch_description():
         output='screen'
     )
 
+    # Bridge for joint states
+    bridge_joint_states = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=['/world/empty/model/my_bot/joint_state@sensor_msgs/msg/JointState[gz.msgs.Model'],
+        output='screen',
+        remappings=[
+            ('/world/empty/model/my_bot/joint_state', '/joint_states')
+        ]
+    )
+
     # Launch them all!
     return LaunchDescription([
         gazebo_resource_path,
@@ -85,4 +96,5 @@ def generate_launch_description():
         bridge_odom,
         bridge_scan,
         bridge_camera,
+        bridge_joint_states,
     ])

@@ -36,6 +36,7 @@
             <visualize>true</visualize>
             <update_rate>10</update_rate>
             <topic>scan</topic>
+            <frame_id>laser_frame</frame_id>
             <lidar>
                 <scan>
                     <horizontal>
